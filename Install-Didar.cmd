@@ -10,10 +10,10 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command ^
   "[IO.Directory]::CreateDirectory($work) | Out-Null;" ^
   "try {" ^
   "$archive = Join-Path $work 'installer.zip';" ^
-  "try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 8 -MaximumRedirection 0 -Uri 'https://raw.githubusercontent.com/mhfazaeli-hub/didar-extension-updates/main/versions/0.21.77/Install-Didar-Windows.zip' -OutFile $archive } catch { Invoke-WebRequest -UseBasicParsing -TimeoutSec 12 -MaximumRedirection 0 -Uri 'https://api.github.com/repos/mhfazaeli-hub/didar-extension-updates/contents/versions/0.21.77/Install-Didar-Windows.zip?ref=main' -Headers @{'Accept'='application/vnd.github.raw+json'} -OutFile $archive };" ^
+  "try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 8 -MaximumRedirection 0 -Uri 'https://raw.githubusercontent.com/mhfazaeli-hub/didar-extension-updates/main/versions/0.21.78/Install-Didar-Windows.zip' -OutFile $archive } catch { Invoke-WebRequest -UseBasicParsing -TimeoutSec 12 -MaximumRedirection 0 -Uri 'https://api.github.com/repos/mhfazaeli-hub/didar-extension-updates/contents/versions/0.21.78/Install-Didar-Windows.zip?ref=main' -Headers @{'Accept'='application/vnd.github.raw+json'} -OutFile $archive };" ^
   "$hasher = [Security.Cryptography.SHA256]::Create();" ^
   "try { $hash = [BitConverter]::ToString($hasher.ComputeHash([IO.File]::ReadAllBytes($archive))).Replace('-', '').ToLowerInvariant() } finally { $hasher.Dispose() };" ^
-  "if ($hash -ne '86473cba136b7841710934ea33e42434034f79636a4a7d897e2e19556a5bae82') { throw 'Installer download verification failed.' };" ^
+  "if ($hash -ne 'ff39750700a9eb8645be7360790a43df1b75de1eeae50aad9248ce7c69778503') { throw 'Installer download verification failed.' };" ^
   "$files = Join-Path $work 'files';" ^
   "Expand-Archive -LiteralPath $archive -DestinationPath $files;" ^
   "& (Join-Path $files 'install.ps1');" ^
