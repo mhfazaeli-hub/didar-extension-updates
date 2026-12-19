@@ -1,6 +1,6 @@
-# Didar Quick Checklist 0.21.74
+# Didar Quick Checklist 0.21.75
 
-نسخهٔ Chrome و Edge، 0.21.74  
+نسخهٔ Chrome و Edge، 0.21.75  
 نسخهٔ امضاشدهٔ Firefox، 0.21.67
 
 ## اطلاعات مخاطب هنگام زنگ ایزابل
